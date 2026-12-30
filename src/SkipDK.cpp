@@ -37,6 +37,7 @@
 #include "ObjectAccessor.h"
 #include "ObjectMgr.h"
 #include "Player.h"
+#include "PlayerMovementMgr.h"
 #include "ScriptMgr.h"
 #include "ScriptedCreature.h"
 #include "ScriptedGossip.h"
@@ -146,12 +147,12 @@ void Azerothcore_skip_deathknight_HandleSkip(Player* player)
 
     if (player->GetTeamId() == TEAM_ALLIANCE)
     {
-        player->TeleportTo(0, -8833.37f, 628.62f, 94.00f, 1.06f);//Stormwind
+        player->GetMovementMgr().TeleportTo(0, -8833.37f, 628.62f, 94.00f, 1.06f);//Stormwind
         player->SetHomebind(Aloc, 1519);// Stormwind Homebind location
     }
     else
     {
-        player->TeleportTo(1, 1569.59f, -4397.63f, 7.70f, 0.54f);//Orgrimmar
+        player->GetMovementMgr().TeleportTo(1, 1569.59f, -4397.63f, 7.70f, 0.54f);//Orgrimmar
         player->SetHomebind(Hloc, 1637);// Orgrimmar Homebind location
     }
 
